@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Search, Filter } from 'lucide-react';
 
@@ -21,15 +21,10 @@ const MiRNAResults: React.FC = () => {
   const [filter, setFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
-  useEffect(() => {
-    if (gene) {
-      fetchMiRNAData();
-    }
-  }, [gene]);
-
-  const fetchMiRNAData = async () => {
+  const fetchMiRNAData = useCallback(async () => {
     try {
       setLoading(true);
+      setError('');
       const response = await fetch(`/api/ncrna/query?gene=${encodeURIComponent(gene)}&type=miRNA`);
       
       if (response.ok) {
@@ -38,12 +33,20 @@ const MiRNAResults: React.FC = () => {
       } else {
         setError('查询失败，请稍后重试');
       }
-    } catch (err) {
+    } catch {
       setError('网络错误，请检查连接');
     } finally {
       setLoading(false);
     }
-  };
+  }, [gene]);
+
+  useEffect(() => {
+    if (gene) {
+      fetchMiRNAData();
+    }
+  }, [gene, fetchMiRNAData]);
+
+
 
   const filteredResults = results.filter(item => {
     const matchesFilter = filter === 'all' || item.evidence.toLowerCase().includes(filter.toLowerCase());

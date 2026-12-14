@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useCallback, useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import ReactMarkdown from 'react-markdown';
 import html2canvas from 'html2canvas';
@@ -30,32 +30,7 @@ const FloatingChat: React.FC = () => {
     scrollToBottom();
   }, [messages]);
 
-  // 监听智能截图事件
-  useEffect(() => {
-    const handleSmartCaptureImage = (event: CustomEvent) => {
-      const imageData = event.detail.image;
-      
-      // 展开聊天窗口
-      setIsExpanded(true);
-      
-      // 添加用户消息
-      const userMessage: Message = { 
-        role: 'user', 
-        content: '我截取了R Shiny数据库中的图表，请帮我分析', 
-        image: imageData 
-      };
-      setMessages(prev => [...prev, userMessage]);
-      
-      // 自动发送AI分析请求
-      sendImageAnalysis(imageData);
-    };
 
-    window.addEventListener('smartCaptureImage', handleSmartCaptureImage as EventListener);
-    
-    return () => {
-      window.removeEventListener('smartCaptureImage', handleSmartCaptureImage as EventListener);
-    };
-  }, []);
 
   // 将文件转换为base64
   const fileToBase64 = (file: File): Promise<string> => {
@@ -218,7 +193,7 @@ const FloatingChat: React.FC = () => {
   };
 
   // 发送图片分析请求
-  const sendImageAnalysis = async (base64Image: string) => {
+  const sendImageAnalysis = useCallback(async (base64Image: string) => {
     setLoading(true);
     
     try {
@@ -226,7 +201,7 @@ const FloatingChat: React.FC = () => {
       
       if (streamMode) {
         // 流式处理图片分析
-        const response = await fetch('http://localhost:8000/api/chat', {
+        const response = await fetch('/api/chat', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -278,7 +253,7 @@ const FloatingChat: React.FC = () => {
         }
       } else {
         // 非流式处理图片分析
-        const response = await axios.post('http://localhost:8000/api/chat', {
+        const response = await axios.post('/api/chat', {
           message: analysisPrompt,
           image: base64Image,
           stream: false
@@ -290,7 +265,7 @@ const FloatingChat: React.FC = () => {
         };
         setMessages(prev => [...prev, aiMessage]);
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('图片分析错误:', error);
       const errorMessage: Message = { 
         role: 'assistant', 
@@ -300,7 +275,34 @@ const FloatingChat: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [streamMode]);
+
+  // 监听智能截图事件
+  useEffect(() => {
+    const handleSmartCaptureImage = (event: CustomEvent) => {
+      const imageData = event.detail.image;
+
+      // 展开聊天窗口
+      setIsExpanded(true);
+
+      // 添加用户消息
+      const userMessage: Message = {
+        role: 'user',
+        content: '我截取了R Shiny数据库中的图表，请帮我分析',
+        image: imageData
+      };
+      setMessages(prev => [...prev, userMessage]);
+
+      // 自动发送AI分析请求
+      sendImageAnalysis(imageData);
+    };
+
+    window.addEventListener('smartCaptureImage', handleSmartCaptureImage as EventListener);
+
+    return () => {
+      window.removeEventListener('smartCaptureImage', handleSmartCaptureImage as EventListener);
+    };
+  }, [sendImageAnalysis]);
 
   const sendMessage = async (useStream: boolean = streamMode) => {
     if (!input.trim()) return;
@@ -314,7 +316,7 @@ const FloatingChat: React.FC = () => {
     if (useStream) {
       // 流式处理
       try {
-        const response = await fetch('http://localhost:8000/api/chat', {
+        const response = await fetch('/api/chat', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -363,7 +365,7 @@ const FloatingChat: React.FC = () => {
             });
           }
         }
-      } catch (error: any) {
+      } catch (error) {
         console.error('Stream chat error:', error);
         const errorMessage: Message = { 
           role: 'assistant', 
@@ -376,7 +378,7 @@ const FloatingChat: React.FC = () => {
     } else {
       // 非流式处理（备用方案）
       try {
-        const response = await axios.post('http://localhost:8000/api/chat', {
+        const response = await axios.post('/api/chat', {
           message: currentInput,
           stream: false
         });
@@ -386,9 +388,10 @@ const FloatingChat: React.FC = () => {
           content: response.data.reply 
         };
         setMessages(prev => [...prev, aiMessage]);
-      } catch (error: any) {
+      } catch (error) {
         console.error('Chat error:', error);
-        const errorContent = error.response?.data?.error || '抱歉，服务暂时不可用，请稍后重试。';
+        const details = axios.isAxiosError<{ error?: string, details?: string }>(error) ? error.response?.data : undefined;
+        const errorContent = (typeof details?.error === 'string' && details.error) || '抱歉，服务暂时不可用，请稍后重试。';
         
         const errorMessage: Message = { 
           role: 'assistant', 

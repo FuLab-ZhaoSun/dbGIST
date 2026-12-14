@@ -12,6 +12,7 @@ import GeneAssistant from '../components/GeneAssistant';
 const Home: React.FC = () => {
   const [quickGene, setQuickGene] = useState('');
   const [aiEnabled, setAiEnabled] = useState(true);
+  const [genomicsQuery, setGenomicsQuery] = useState(false);
   const [ncRnaQueryMode, setNcRnaQueryMode] = useState(false);
 
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ const Home: React.FC = () => {
     // Build GIST search query
     const searchQuery = `(GIST) AND (${quickGene.trim()})`;
     const pubmedUrl = `https://www.pubmed.ai/results?q=${encodeURIComponent(searchQuery)}`;
-    window.open(pubmedUrl, '_blank');
+    window.open(pubmedUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleGeneSelect = (gene: string) => {
@@ -42,8 +43,8 @@ const Home: React.FC = () => {
     try {
       // 如果选择全部类型，直接跳转到RNAinter
       if (ncRNAType === 'all') {
-        const url = `http://www.rnainter.org/showSearch/?identifier_type=Symbol&Keyword=${gene}&Category=All&interaction_type=All&species=All&method=All&score1=0.0&score2=1.0`;
-        window.open(url, '_blank');
+        const url = `http://www.rnainter.org/showSearch/?identifier_type=Symbol&Keyword=${encodeURIComponent(gene)}&Category=All&interaction_type=All&species=All&method=All&score1=0.0&score2=1.0`;
+        window.open(url, '_blank', 'noopener,noreferrer');
         return;
       }
 
@@ -60,13 +61,13 @@ const Home: React.FC = () => {
       }
 
       // 其他类型回退到RNAinter
-      const url = `http://www.rnainter.org/showSearch/?identifier_type=Symbol&Keyword=${gene}&Category=All&interaction_type=All&species=All&method=All&score1=0.0&score2=1.0`;
-      window.open(url, '_blank');
+      const url = `http://www.rnainter.org/showSearch/?identifier_type=Symbol&Keyword=${encodeURIComponent(gene)}&Category=All&interaction_type=All&species=All&method=All&score1=0.0&score2=1.0`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     } catch (error) {
       console.error('Failed to query ncRNA data:', error);
       // Fallback to RNAinter on error
-      const url = `http://www.rnainter.org/showSearch/?identifier_type=Symbol&Keyword=${gene}&Category=All&interaction_type=All&species=All&method=All&score1=0.0&score2=1.0`;
-      window.open(url, '_blank');
+      const url = `http://www.rnainter.org/showSearch/?identifier_type=Symbol&Keyword=${encodeURIComponent(gene)}&Category=All&interaction_type=All&species=All&method=All&score1=0.0&score2=1.0`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -87,8 +88,8 @@ const Home: React.FC = () => {
             }}
           />
         </div>
-        <h1 className="hero-title">dbGIST - Intelligent Gene Information Assistant</h1>
-        <p className="hero-subtitle">Explore genetic mysteries, AI-powered life sciences</p>
+        <h1 className="hero-title">dbGIST</h1>
+        <p className="hero-subtitle">Explore GIST across five molecular layers and 37 source groups</p>
         <div className="hero-cta">
           <button
             className="cta-button primary"
@@ -120,7 +121,7 @@ const Home: React.FC = () => {
           <div className="feature-header">
             <Bot className="feature-icon" size={40} />
             <h3>dbGIST Assistant</h3>
-            <p>Chat with AI assistant to learn GIST-related knowledge</p>
+            <p>Ask about dbGIST and its workflows. Verify results in the analysis modules.</p>
           </div>
           <MiniChat height="300px" />
           <Link to="/ai-chat" className="full-chat-link">
@@ -141,6 +142,7 @@ const Home: React.FC = () => {
             <GeneAssistant
               onGeneSelect={handleGeneSelect}
               height="300px"
+              compact
             />
 
             {/* Gene Search Area */}
@@ -188,10 +190,10 @@ const Home: React.FC = () => {
             <div className="analysis-header">
               <BarChart3 className="feature-icon" size={40} />
               <h3>GIST Data Analysis</h3>
-              <p>Select different omics analysis modules for professional data analysis</p>
+              <p>Choose a cohort and inspect the measurements behind each result.</p>
               <div className="ai-toggle-container">
                 <label className="ai-toggle-label">
-                  <span>AI Features</span>
+                  <span>Assistant in analysis modules</span>
                   <div className="toggle-switch">
                     <input
                       type="checkbox"
@@ -213,37 +215,29 @@ const Home: React.FC = () => {
                   <Dna size={72} color="#1C484C" />
                 </div>
                 <span>Genomics</span>
-                <div className="card-input">
-                  <input
-                    type="text"
-                    placeholder="Enter gene name (e.g., KIT)"
-                    className="gene-input"
-                    onKeyPress={(e) => {
-                      if (e.key === 'Enter') {
-                        const gene = e.currentTarget.value.trim();
-                        if (gene) {
-                          const url = `https://www.cbioportal.org/results/oncoprint?cancer_study_list=gist_msk_2025%2Cgist_msk_2022%2Cgist_msk_2023&Z_SCORE_THRESHOLD=2.0&RPPA_SCORE_THRESHOLD=2.0&profileFilter=mutations%2Cstructural_variants%2Cgistic%2Ccna&case_set_id=all&gene_list=${gene}&geneset_list=%20&tab_index=tab_visualize&Action=Submit&plots_horz_selection=%7B%22selectedDataSourceOption%22%3A%22gistic%22%7D&plots_vert_selection=%7B%7D&plots_coloring_selection=%7B%7D`;
-                          window.open(url, '_blank');
-                        }
-                      }
-                    }}
-                  />
-                  <button
-                    className="card-btn"
-                    onClick={(e) => {
-                      const input = e.currentTarget.previousElementSibling as HTMLInputElement;
-                      const gene = input.value.trim();
-                      if (gene) {
-                        const url = `https://www.cbioportal.org/results/oncoprint?cancer_study_list=gist_msk_2025%2Cgist_msk_2022%2Cgist_msk_2023&Z_SCORE_THRESHOLD=2.0&RPPA_SCORE_THRESHOLD=2.0&profileFilter=mutations%2Cstructural_variants%2Cgistic%2Ccna&case_set_id=all&gene_list=${gene}&geneset_list=%20&tab_index=tab_visualize&Action=Submit&plots_horz_selection=%7B%22selectedDataSourceOption%22%3A%22gistic%22%7D&plots_vert_selection=%7B%7D&plots_coloring_selection=%7B%7D`;
-                        window.open(url, '_blank');
-                      } else {
-                        alert('Please enter a gene name');
-                      }
-                    }}
-                  >
-                    Query
-                  </button>
-                </div>
+                <label style={{display:'flex', alignItems:'center', gap:6, marginBottom:8}}>
+                  <input type="checkbox" checked={genomicsQuery} onChange={e=>setGenomicsQuery(e.target.checked)} />
+                  Query cBioPortal
+                </label>
+                {genomicsQuery ? (
+                  <form className="card-input" onSubmit={e=>{
+                    e.preventDefault();
+                    const key = String(new FormData(e.currentTarget).get('gene') || '').trim().toUpperCase();
+                    if (!/^[A-Z][A-Z0-9.-]{0,29}$/.test(key)) { alert('Enter one gene symbol.'); return; }
+                    const query = new URLSearchParams({
+                      cancer_study_list: 'gist_msk_2025,gist_msk_2022,gist_msk_2023,sarcoma_msk_2022,sarcoma_mskcc_2022',
+                      case_set_id:'all',gene_list:key,Action:'Submit',tab_index:'tab_visualize'
+                    })
+                    window.open('https://www.cbioportal.org/results/oncoprint?' + query.toString(), '_blank', 'noopener,noreferrer');
+                  }}>
+                    <input className="gene-input" aria-label="cBioPortal gene" name="gene" placeholder="KIT" required />
+                    <button className="card-btn" type="submit">Query</button>
+                  </form>
+                ) : <button className="card-btn primary" onClick={() => {
+                  window.open(aiEnabled ? '/genomics/' : '/genomics/?mode=basic', '_blank', 'noopener,noreferrer');
+                }}>
+                  Enter Analysis →
+                </button>}
               </div>
             </div>
 
@@ -257,8 +251,8 @@ const Home: React.FC = () => {
                 <button
                   className="card-btn primary"
                   onClick={() => {
-                    const url = aiEnabled ? 'http://117.72.75.45:4964/' : 'http://117.72.75.45:4966/';
-                    window.open(url, '_blank');
+                    const url = aiEnabled ? '/transcriptomics/' : '/transcriptomics/?mode=basic';
+                    window.open(url, '_blank', 'noopener,noreferrer');
                   }}
                 >
                   Enter Analysis →
@@ -276,8 +270,8 @@ const Home: React.FC = () => {
                 <button
                   className="card-btn primary"
                   onClick={() => {
-                    const url = aiEnabled ? 'http://117.72.75.45:4968/' : 'http://117.72.75.45:4967/';
-                    window.open(url, '_blank');
+                    const url = aiEnabled ? '/proteomics/' : '/proteomics/?mode=basic';
+                    window.open(url, '_blank', 'noopener,noreferrer');
                   }}
                 >
                   Enter Analysis →
@@ -285,18 +279,18 @@ const Home: React.FC = () => {
               </div>
             </div>
 
-            {/* Post-translational Modification Omics */}
+            {/* Phosphoproteomics */}
             <div className="analysis-card-wrapper">
               <div className="analysis-card">
                 <div className="card-icon">
                   <PTMIcon size={72} color="#1C484C" />
                 </div>
-                <span>Post-translational Modification Omics</span>
+                <span>Phosphoproteomics</span>
                 <button
                   className="card-btn primary"
                   onClick={() => {
-                    const url = aiEnabled ? 'http://117.72.75.45:4972/' : 'http://117.72.75.45:4971/';
-                    window.open(url, '_blank');
+                    const url = aiEnabled ? '/posttranslational/' : '/posttranslational/?mode=basic';
+                    window.open(url, '_blank', 'noopener,noreferrer');
                   }}
                 >
                   Enter Analysis →
@@ -314,8 +308,8 @@ const Home: React.FC = () => {
                 <button
                   className="card-btn primary"
                   onClick={() => {
-                    const url = aiEnabled ? 'http://117.72.75.45:4974/' : 'http://117.72.75.45:4975/';
-                    window.open(url, '_blank');
+                    const url = aiEnabled ? '/singlecell/' : '/singlecell/?mode=basic';
+                    window.open(url, '_blank', 'noopener,noreferrer');
                   }}
                 >
                   Enter Analysis →
@@ -393,8 +387,8 @@ const Home: React.FC = () => {
                   <button
                     className="card-btn primary"
                     onClick={() => {
-                      const url = aiEnabled ? 'http://117.72.75.45:4992/' : 'http://117.72.75.45:4991/';
-                      window.open(url, '_blank');
+                      const url = aiEnabled ? '/noncoding/' : '/noncoding/?mode=basic';
+                      window.open(url, '_blank', 'noopener,noreferrer');
                     }}
                   >
                     Enter Analysis →
@@ -409,7 +403,7 @@ const Home: React.FC = () => {
 
       <section className="about-section">
         <h2>About dbGIST</h2>
-        <p>dbGIST: An LLM-powered Web Service for Gene Multi-Omics Functional Exploration in Gastrointestinal stromal tumors</p>
+        <p>dbGIST brings together 1,991 assay entries for gastrointestinal stromal tumors. Assays can share specimens.</p>
       </section>
 
       <style>{`

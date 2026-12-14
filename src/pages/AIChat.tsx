@@ -75,7 +75,7 @@ const AIChat: React.FC = () => {
             });
           }
         }
-      } catch (error: any) {
+      } catch (error) {
         console.error('Stream chat error:', error);
         const errorMessage: Message = { 
           role: 'assistant', 
@@ -98,10 +98,11 @@ const AIChat: React.FC = () => {
           content: response.data.reply 
         };
         setMessages(prev => [...prev, aiMessage]);
-      } catch (error: any) {
+      } catch (error) {
         console.error('Chat error:', error);
-        const errorContent = error.response?.data?.error || '抱歉，服务暂时不可用，请稍后重试。';
-        const errorDetails = error.response?.data?.details;
+        const details = axios.isAxiosError<{ error?: string, details?: string }>(error) ? error.response?.data : undefined;
+        const errorContent = (typeof details?.error === 'string' && details.error) || '抱歉，服务暂时不可用，请稍后重试。';
+        const errorDetails = typeof details?.details === 'string' ? details.details : undefined;
         
         const errorMessage: Message = { 
           role: 'assistant', 

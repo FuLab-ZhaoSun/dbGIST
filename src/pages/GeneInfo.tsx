@@ -115,7 +115,7 @@ const GeneInfo: React.FC = () => {
   });
 
   // 跳转到PubMed AI，使用简化的GIST检索式
-  const handleGeneSelect = (geneSymbol: string, _gene: Gene) => {
+  const handleGeneSelect = (geneSymbol: string) => {
     // 简化检索式：固定GIST + 变动基因
     const searchQuery = `(GIST) AND (${geneSymbol})`;
     const pubmedUrl = `https://www.pubmed.ai/results?q=${encodeURIComponent(searchQuery)}`;
@@ -161,7 +161,7 @@ const GeneInfo: React.FC = () => {
           <div 
             key={gene.symbol}
             className="gene-card"
-            onClick={() => handleGeneSelect(gene.symbol, gene)}
+            onClick={() => handleGeneSelect(gene.symbol)}
           >
             <div className="gene-header">
               <h3 className="gene-symbol">{gene.symbol}</h3>

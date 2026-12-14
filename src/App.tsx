@@ -29,7 +29,7 @@ function App() {
           </Routes>
         </main>
         <footer className="footer">
-          <p>&copy; 2024 ChatGIST - 基因信息智能助手</p>
+          <p>dbGIST · Research resource · 2026</p>
         </footer>
       </div>
     </Router>

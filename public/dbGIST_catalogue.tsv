@@ -1,0 +1,44 @@
+﻿s1_record	source_group	data_layer	study_or_dataset	repository	source_reference	assay_entries	unit	inclusion_note	processing_or_input	access_note
+1	C01	mRNA transcriptomics	GSE8167	GEO	18757323	32	Matrix columns	Included and counted	RMA gene-level matrix	Consult source terms for access and reuse.
+2	C02	mRNA transcriptomics	GSE14755	GEO	21064103	21	Matrix columns	All 21 arrays have fresh GIST in channel 2. Clinical labels link to 16 arrays.	Log-scale matrix from 21 two-channel arrays. Each array used pooled reference RNA in channel 1 and fresh GIST tissue in channel 2.	Consult source terms for access and reuse.
+3	C03	mRNA transcriptomics	GSE15966	GEO	19671739	54	Matrix columns	Included and counted	Raw Agilent files; limma-normalized matrix	Consult source terms for access and reuse.
+4	C04	mRNA transcriptomics	GSE17743	GEO	19943934	29	Matrix columns	Included and counted	RMA gene-level matrix	Consult source terms for access and reuse.
+5	C05	mRNA transcriptomics	GSE20708	GEO	20548289	22	Matrix columns	Included and counted	RMA gene-level matrix	Consult source terms for access and reuse.
+6	C06	mRNA transcriptomics	GSE21315	GEO	GEO metadata	8	Matrix columns	Included and counted	RMA gene-level matrix	Consult source terms for access and reuse.
+7	C07	mRNA transcriptomics	GSE31802	GEO	22258453	14	Matrix columns	Included and counted	Raw Agilent files; limma-normalized matrix	Consult source terms for access and reuse.
+8	C08	mRNA transcriptomics	GSE47911	GEO	24124608	15	Matrix columns	Includes 15 of 16 columns after exclusion of one non-GIST column.	Agilent files normalized with limma. One of the 16 source columns was excluded because it was non-GIST.	Consult source terms for access and reuse.
+9	C09	mRNA transcriptomics	GSE52666	GEO	GEO metadata	13	Matrix columns	Included and counted	RNA-seq matrix; log-scale expression	Consult source terms for access and reuse.
+10	C10	mRNA transcriptomics	GSE56670	GEO	25540324	20	Matrix columns	Included and counted	RMA gene-level matrix	Consult source terms for access and reuse.
+11	C11	mRNA transcriptomics	GSE71119	GEO	GEO metadata	10	Matrix columns	All ten source names indicate GIST.	RNA-seq matrix from raw data. All ten source names indicate GIST.	Consult source terms for access and reuse.
+12	C12	mRNA transcriptomics	GSE75479	GEO	33186588	12	Matrix columns	Included and counted	Raw RCC files; log-scale expression matrix	Consult source terms for access and reuse.
+13	C13	mRNA transcriptomics	GSE132542	GEO	31238586	29	Matrix columns	Included and counted	RMA gene-level matrix	Consult source terms for access and reuse.
+14	C14	mRNA transcriptomics	GSE136755	GEO	31553483	65	Matrix columns	Included and counted	Raw Agilent files; limma-normalized matrix	Consult source terms for access and reuse.
+15	C15	mRNA transcriptomics	E-MTAB-373	ArrayExpress	20581836	60	Matrix columns	Included and counted	Raw Agilent files; limma-normalized matrix	Consult source terms for access and reuse.
+16	C16	mRNA transcriptomics	GSE155800	GEO	34458010	20	Matrix columns	Included and counted	RNA-seq expression matrix; mRNA layer	Consult source terms for access and reuse.
+17	C17	mRNA transcriptomics	GSE225819	GEO	36911388	40	Matrix columns	Included and counted	RMA gene-level matrix	Consult source terms for access and reuse.
+18	C18	mRNA transcriptomics	GSE51697	GEO	24323358	21	Matrix columns	Included and counted	RMA gene-level matrix	Consult source terms for access and reuse.
+19	C19	mRNA transcriptomics	HRA005970	GSA-Human / NGDC	DOI:10.1038/s41467-024-53821-1	116	Matrix columns	Included and counted	SOAPnuke QC; Bowtie2/RSEM against UCSC hg19 transcriptome; HGNC harmonization	Consult source terms for access and reuse.
+20	C20	miRNA	GSE31741	GEO	29113198	32	Matrix columns	Included and counted	miRNA expression matrix	Consult source terms for access and reuse.
+21	C21	miRNA	GSE36087	GEO	GEO metadata	19	Matrix columns	Included and counted	miRNA expression matrix	Consult source terms for access and reuse.
+22	C22	miRNA	GSE45901	GEO	25349971	17	Matrix columns	Included and counted	miRNA expression matrix	Consult source terms for access and reuse.
+23	C23	miRNA	GSE63159	GEO	GEO metadata	34	Matrix columns	Included and counted	miRNA expression matrix	Consult source terms for access and reuse.
+24	C24	miRNA	GSE156715	GEO	GEO metadata	14	Matrix columns	Included and counted	RMA miRNA expression matrix	Consult source terms for access and reuse.
+25	C25	miRNA	GSE89051	GEO	28402935	30	Matrix columns	Included and counted	miRNA expression matrix	Consult source terms for access and reuse.
+26	C26	circRNA	GSE131481_circRNA	GEO	31552107	6	Matrix columns	Included and counted	circRNA expression layer	Consult source terms for access and reuse.
+27	C26	lncRNA	GSE131481_lncRNA	GEO	31552107	6	Matrix columns	Included and counted	lncRNA expression layer	Consult source terms for access and reuse.
+28	C27	circRNA	GSE147303	GEO	39317735	6	Matrix columns	Included and counted	circRNA expression layer	Consult source terms for access and reuse.
+29	C16	lncRNA	GSE155800_lncRNA	GEO	34458010	20	Matrix columns	Included and counted	lncRNA expression layer	Consult source terms for access and reuse.
+30	C28	Proteomics	IPX0001353000 (Liu's Study)	iProX	30804049	13	Matrix columns	Included and counted	Paired tumor-to-normal protein ratios from Liu et al., Supplementary Table S3.	The Zenodo archive includes the processed ratios. Original terms govern reuse.
+31	C29	Proteomics	IPX0005275001 (Sun's Study)	iProX	37995868	193	Matrix columns	Included and counted	Protein abundance in 193 tumor samples from Sun et al., Supplementary Table S2A.	The Zenodo archive links to the original Sun tables and provides reconstruction steps. The four derived matrices are excluded.
+32	C30	Proteomics	ZZU-Cohort1	In-house	This study	10	Matrix columns	Included and counted	In-depth proteomics of frozen tissue	The processed data are openly downloadable from Zenodo. Original terms govern reuse.
+33	C29	Proteomics	Sun's Study matched adjacent tissue (IPX0005275001)	iProX	37995868	0	Additional catalogue entries	Paired controls for comparison only. All 127 source labels match tumor labels in record 31.	Protein abundance in 127 matched normal adjacent tissue (NAT) samples from Sun et al., Supplementary Table S2A. These controls add no entries to the main catalogue count.	The Zenodo archive links to the original Sun tables and provides reconstruction steps. The four derived matrices are excluded.
+34	C30	Proteomics	ZZU-Cohort2	In-house	This study	12	Matrix columns	Included and counted	Label-free proteomics of paraffin-embedded tissue. See S1_Counting_Notes for the legacy label.	The processed data are openly downloadable from Zenodo. Original terms govern reuse.
+35	C29	Phosphoproteomics	IPX0005275002	iProX	37995868	99	Matrix columns	All 99 assay columns are counted. The two matrices share 27 labels and contain 72 distinct source labels.	Phosphosite abundance in 71 tumor and 28 normal adjacent tissue (NAT) samples from Sun et al., Supplementary Table S2B.	The Zenodo archive links to the original Sun tables and provides reconstruction steps. The four derived matrices are excluded.
+36	C31	Single-cell transcriptomics	GSE162115	GEO	33393143	4	Sample labels	Included and counted	Precomputed Seurat object	Consult source terms for access and reuse.
+37	C32	Single-cell transcriptomics	GSE254762	GEO	38443340	9	Sample labels	Included once across both versions.	Two Seurat versions share the same 55,429 cell identifiers. This cohort contributes nine sample entries once.	Consult source terms for access and reuse.
+38	C30	Single-cell transcriptomics	ZZU-Cohort3	In-house	This study	6	Sample labels	Included and counted	Single-cell RNA sequencing of six samples. The Seurat object contains 60,437 cells.	The processed data are openly downloadable from Zenodo. Original terms govern reuse.
+39	C33	Genomics	gist_msk_2025	cBioPortal	cBioPortal metadata	153	Sample records	Included and counted	Processed mutation/CNA/clinical tables	Consult source terms for access and reuse.
+40	C34	Genomics	gist_msk_2022	cBioPortal	36593350	499	Sample records	Included and counted	Processed mutation/CNA/clinical tables	Consult source terms for access and reuse.
+41	C35	Genomics	gist_msk_2023	cBioPortal	37477937	98	Sample records	Included and counted	Processed mutation/CNA/clinical tables	Consult source terms for access and reuse.
+42	C36	Genomics	sarcoma_msk_2022	cBioPortal	35705558	104	Sample records	Included and counted	GIST-only subset filtered from sarcoma umbrella study	Consult source terms for access and reuse.
+43	C37	Genomics	sarcoma_mskcc_2022	cBioPortal	35705560	6	Sample records	Included and counted	GIST-only subset filtered from sarcoma umbrella study	Consult source terms for access and reuse.

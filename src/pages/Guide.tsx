@@ -1,240 +1,457 @@
 import React from 'react';
-import { 
-  BookOpen, 
-  MessageCircle, 
-  Search, 
-  Database, 
-  BarChart3, 
+import {
+  Activity,
+  BarChart3,
+  BookOpen,
+  Braces,
+  CheckCircle2,
+  Database,
   Dna,
-  Zap,
-  Rss,
-  // ArrowRight,
+  FileDown,
   Info,
+  Layers,
+  MessageCircle,
+  Microscope,
   Play,
-  Target
+  Rss,
+  Search,
+  Server,
+  Terminal,
+  Zap
 } from 'lucide-react';
+
+const quickStart = [
+  {
+    icon: MessageCircle,
+    title: 'Ask the assistant',
+    text: 'Use the dbGIST Assistant for GIST background, gene function, therapy resistance, clinical context, and interpretation of analysis results.',
+    detail: 'Good prompts include a gene, phenotype, treatment setting, or dataset question.'
+  },
+  {
+    icon: Dna,
+    title: 'Screen or enter genes',
+    text: 'Use GIST Gene Screening to ask for candidate genes, or switch to exact gene input when you already know the target symbol.',
+    detail: 'Direct lookup opens external resources after a symbol-format check; confirm the gene identity yourself.'
+  },
+  {
+    icon: BarChart3,
+    title: 'Run omics analysis',
+    text: 'Open the genomics, transcriptomics, proteomics, phosphoproteomics, single-cell, or non-coding RNA modules for exploratory analysis.',
+    detail: 'The AI switch controls whether the Shiny module opens with AI interpretation enabled.'
+  },
+  {
+    icon: Database,
+    title: 'Validate with datasets',
+    text: 'Browse multi-omics GIST cohorts from 37 source groups across public repositories, cBioPortal studies, and dbGIST in-house cohorts.',
+    detail: 'Use search and omics filters to locate cohorts, platforms, sources, and publication links.'
+  }
+];
+
+const geneWorkflow = [
+  {
+    label: 'AI recommendation',
+    title: 'Research-question driven screening',
+    text: 'Describe a biological question such as imatinib resistance or proliferation. The assistant suggests candidates to explore; their order and explanations require independent checking.'
+  },
+  {
+    label: 'Input exact gene',
+    title: 'Known-target lookup',
+    text: 'Enter a gene symbol such as KIT, PDGFRA, SDHB, NF1, BRAF, CDKN2A, TP53, or MCM7. A format check enables external links; it does not verify HGNC identity or evidence.'
+  },
+  {
+    label: 'External evidence',
+    title: 'Open external resources',
+    text: 'PubMed.ai, OpenScholar, and cBioPortal open third-party pages. Read the original sources and verify their relevance; dbGIST does not verify their search results or citations.'
+  }
+];
+
+const omicsModules = [
+  {
+    icon: Dna,
+    name: 'Genomics',
+    description: 'Open the genomics analysis app for a curated GIST-only MSK/cBioPortal cohort of 860 sample entries from five studies, or send a gene directly to cBioPortal query mode.'
+  },
+  {
+    icon: Zap,
+    name: 'Transcriptomics',
+    description: 'Explore gene expression, clinical associations, survival signals and model-derived drug scores from curated GIST transcriptomic cohorts.'
+  },
+  {
+    icon: Microscope,
+    name: 'Proteomics',
+    description: 'Explore protein-level abundance patterns, clinical relationships, survival associations, and drug-response readouts.'
+  },
+  {
+    icon: Activity,
+    name: 'Phosphoproteomics',
+    description: 'Inspect protein or phosphosite-level evidence, including clinical and survival analyses where supported.'
+  },
+  {
+    icon: Layers,
+    name: 'Single-cell',
+    description: 'Analyze gene and cell-type patterns with job-based workflows for heavier single-cell tasks.'
+  },
+  {
+    icon: Rss,
+    name: 'Non-coding RNA',
+    description: 'Query miRNA, lncRNA, circRNA, or combined ncRNA regulatory evidence for a target gene.'
+  }
+];
+
+const apiModules = [
+  'transcriptomics',
+  'noncoding',
+  'proteomics',
+  'phosphoproteomics',
+  'singlecell'
+];
+
+const apiEndpoints = [
+  {
+    method: 'GET',
+    path: '/api/v1/health',
+    description: 'Platform health check and API version.'
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/modules',
+    description: 'List supported modules, feature types, analysis types, and export formats.'
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/{module}/capabilities',
+    description: 'Read module capabilities and upstream Plumber bridge status.'
+  },
+  {
+    method: 'POST',
+    path: '/api/v1/{module}/summary',
+    description: 'Return availability and high-level evidence for one feature.'
+  },
+  {
+    method: 'POST',
+    path: '/api/v1/{module}/features/check',
+    description: 'Batch-check whether submitted genes, proteins, phosphosites, or ncRNAs are available.'
+  },
+  {
+    method: 'POST',
+    path: '/api/v1/{module}/analysis/clinical',
+    description: 'Run clinical association analysis for a submitted feature.'
+  },
+  {
+    method: 'POST',
+    path: '/api/v1/{module}/analysis/survival',
+    description: 'Run survival analysis where the module supports it.'
+  },
+  {
+    method: 'POST',
+    path: '/api/v1/{module}/analysis/drug-response',
+    description: 'Run drug-response analysis where the module supports it.'
+  }
+];
+
+const practicalTips = [
+  'Use official human gene symbols in uppercase, for example KIT, PDGFRA, MCM7, SDHB, NF1, or BRAF.',
+  'Use AI recommendation mode for exploratory questions, and exact gene mode when a collaborator already has a target.',
+  'Check the dataset page before interpreting an analysis result so cohort type, platform, and source are clear.',
+  'For API calls, start with /api/v1/modules and /api/v1/{module}/capabilities before submitting analysis jobs.'
+];
 
 const Guide: React.FC = () => {
   return (
     <div className="guide-container">
-      <div className="guide-header">
-        <BookOpen size={48} className="guide-icon" />
-        <h1>User Guide</h1>
-        <p>Learn how to use the various features of the dbGIST platform</p>
-      </div>
+      <section className="guide-hero" aria-labelledby="guide-title">
+        <div className="guide-hero-mark">
+          <BookOpen size={34} />
+        </div>
+        <div className="guide-hero-copy">
+          <span className="guide-eyebrow">2026 dbGIST guide</span>
+          <h1 id="guide-title">dbGIST User Guide</h1>
+          <p>
+            A practical guide for AI-assisted GIST target exploration, exact gene lookup,
+            exploratory multi-omics analysis, dataset browsing, and programmatic API access.
+          </p>
+        </div>
+        <div className="guide-hero-stats" aria-label="Guide highlights">
+          <span>37 source groups</span>
+          <span>5 layers / 6 workflows</span>
+          <span>API v1 reference</span>
+        </div>
+      </section>
+
+      <nav className="guide-jumpbar" aria-label="Guide sections">
+        <a href="#start">Start</a>
+        <a href="#gene-screening">Gene screening</a>
+        <a href="#omics">Omics analysis</a>
+        <a href="#datasets">Datasets</a>
+        <a href="#api">API guide</a>
+        <a href="#faq">FAQ</a>
+      </nav>
 
       <div className="guide-content">
-        {/* Quick Start */}
-        <section className="guide-section">
-          <div className="section-header">
-            <Play size={24} />
-            <h2>Quick Start</h2>
-          </div>
-          <div className="guide-cards">
-            <div className="guide-card">
-              <div className="card-icon">
-                <MessageCircle size={32} />
-              </div>
-              <h3>1. AI Assistant</h3>
-              <p>Find the "dbGIST Assistant" module on the left side of the homepage to directly chat with AI and learn GIST-related knowledge. Supports Q&A in multiple languages, you can ask about gene functions, disease mechanisms, etc.</p>
-              <div className="guide-tip">
-                <Info size={16} />
-                <span>Tip: Try asking "What is GIST?" or "What is the function of the KIT gene?"</span>
-              </div>
-            </div>
-
-            <div className="guide-card">
-              <div className="card-icon">
-                <Search size={32} />
-              </div>
-              <h3>2. Gene Screening</h3>
-              <p>In the "GIST Gene Screening" module on the right side of the homepage, enter gene names (such as KIT, TP53) for quick queries, or use the AI assistant to get gene recommendations.</p>
-              <div className="guide-tip">
-                <Info size={16} />
-                <span>Tip: You can click quick tags or use the AI assistant to get gene suggestions</span>
-              </div>
-            </div>
-
-            <div className="guide-card">
-              <div className="card-icon">
-                <BarChart3 size={32} />
-              </div>
-              <h3>3. Data Analysis</h3>
-              <p>In the "GIST Data Analysis" area at the bottom of the page, select different omics analysis modules for professional data analysis and visualization.</p>
-              <div className="guide-tip">
-                <Info size={16} />
-                <span>Tip: Genomics and transcriptomics modules are available, other modules are under development</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Feature Details */}
-        <section className="guide-section">
-          <div className="section-header">
-            <Target size={24} />
-            <h2>Feature Details</h2>
-          </div>
-
-          {/* AI Assistant */}
-          <div className="feature-guide">
-            <div className="feature-header">
-              <MessageCircle size={28} />
-              <h3>AI Assistant</h3>
-            </div>
-            <div className="feature-content">
-              <div className="feature-description">
-                <h4>Feature Introduction</h4>
-                <p>Based on advanced AI technology, provides professional Q&A services related to GIST. Can answer various questions about gene functions, disease mechanisms, treatment plans, etc.</p>
-
-                <h4>How to Use</h4>
-                <ol>
-                  <li>Enter your question in the chat box</li>
-                  <li>Click the send button or press Enter</li>
-                  <li>AI will provide detailed professional answers</li>
-                  <li>You can continue to ask follow-up or related questions</li>
-                </ol>
-
-                <h4>Example Questions</h4>
-                <ul>
-                  <li>"What are the main pathogenic genes of GIST?"</li>
-                  <li>"How do KIT gene mutations affect GIST pathogenesis?"</li>
-                  <li>"What is the function of the PDGFRA gene?"</li>
-                  <li>"What are the molecular subtypes of GIST?"</li>
-                </ul>
-              </div>
+        <section className="guide-section" id="start">
+          <div className="guide-section-title">
+            <Play size={22} />
+            <div>
+              <span>Start here</span>
+              <h2>Choose the workflow that matches your question</h2>
             </div>
           </div>
 
-          {/* Gene Screening */}
-          <div className="feature-guide">
-            <div className="feature-header">
-              <Dna size={28} />
-              <h3>Gene Screening</h3>
-            </div>
-            <div className="feature-content">
-              <div className="feature-description">
-                <h4>Feature Introduction</h4>
-                <p>Provides gene information query and screening functions, supporting gene name search, AI recommendations, and quick tag selection.</p>
-
-                <h4>How to Use</h4>
-                <ol>
-                  <li><strong>Direct Search:</strong> Enter gene names in the search box (e.g., KIT, TP53)</li>
-                  <li><strong>AI Recommendations:</strong> Use the intelligent gene assistant to get relevant gene recommendations</li>
-                  <li><strong>Quick Tags:</strong> Click preset gene tags for quick queries</li>
-                  <li><strong>View Details:</strong> Click "More Options" to enter the detailed gene information page</li>
-                </ol>
-
-                <h4>Supported Genes</h4>
-                <p>The system supports querying major GIST-related genes, including but not limited to: KIT, PDGFRA, TP53, BRAF, NF1, etc.</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Data Analysis Modules */}
-          <div className="feature-guide">
-            <div className="feature-header">
-              <BarChart3 size={28} />
-              <h3>Data Analysis Modules</h3>
-            </div>
-            <div className="feature-content">
-              <div className="analysis-modules">
-                <div className="module-item">
-                  <Dna size={24} />
-                  <div>
-                    <h4>Genomics Analysis</h4>
-                    <p>Enter gene names to view genomics data such as mutation status and copy number variations in GIST samples. Data sourced from cBioPortal database.</p>
+          <div className="guide-grid guide-grid-four">
+            {quickStart.map((item) => {
+              const Icon = item.icon;
+              return (
+                <article className="guide-panel" key={item.title}>
+                  <div className="guide-panel-icon">
+                    <Icon size={24} />
                   </div>
-                </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <small>{item.detail}</small>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
-                <div className="module-item">
-                  <Zap size={24} />
-                  <div>
-                    <h4>Transcriptomics Analysis</h4>
-                    <p>Enter the interactive transcriptomics analysis platform, supporting differential expression analysis, pathway enrichment analysis, and other functions.</p>
-                  </div>
-                </div>
+        <section className="guide-section" id="gene-screening">
+          <div className="guide-section-title">
+            <Search size={22} />
+            <div>
+              <span>Gene screening</span>
+              <h2>Two entry points for two user states</h2>
+            </div>
+          </div>
 
-                <div className="module-item">
-                  <Rss size={24} />
-                  <div>
-                    <h4>Non-coding RNA Analysis</h4>
-                    <p>Select RNA type (miRNA, lncRNA, circRNA), enter target genes, and view related non-coding RNA regulatory relationships.</p>
-                  </div>
+          <div className="guide-flow">
+            {geneWorkflow.map((step, index) => (
+              <article className="guide-flow-item" key={step.label}>
+                <span className="guide-flow-index">{index + 1}</span>
+                <div>
+                  <span className="guide-flow-label">{step.label}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
                 </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="guide-note">
+            <CheckCircle2 size={20} />
+            <p>
+              The assistant provides optional explanations and candidate suggestions. Check gene identities,
+              citations, cohort context, and analysis outputs yourself. Text and optional images submitted
+              to the assistant are sent to the configured external model provider.
+            </p>
+          </div>
+        </section>
+
+        <section className="guide-section" id="omics">
+          <div className="guide-section-title">
+            <BarChart3 size={22} />
+            <div>
+              <span>Multi-omics analysis</span>
+              <h2>Explore a target across available evidence layers</h2>
+            </div>
+          </div>
+
+          <div className="guide-grid guide-grid-three">
+            {omicsModules.map((module) => {
+              const Icon = module.icon;
+              return (
+                <article className="guide-module" key={module.name}>
+                  <Icon size={24} />
+                  <div>
+                    <h3>{module.name}</h3>
+                    <p>{module.description}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="guide-inline-list" aria-label="Analysis habits">
+            <span>AI switch controls interpretation mode</span>
+            <span>Basic mode opens the same Shiny app with AI disabled</span>
+            <span>Generated plots can be reviewed by the assistant</span>
+          </div>
+        </section>
+
+        <section className="guide-section" id="datasets">
+          <div className="guide-section-title">
+            <Database size={22} />
+            <div>
+              <span>Dataset page</span>
+              <h2>Use cohort context before interpreting a result</h2>
+            </div>
+          </div>
+
+          <div className="guide-split">
+            <div className="guide-copy-block">
+              <p>
+                The Dataset page summarizes curated GIST cohorts from 37 source groups spanning transcriptomics,
+                non-coding RNA, proteomics, phosphoproteomics, genomics, and single-cell sequencing.
+                It combines public repository cohorts, cBioPortal genomics cohorts, and dbGIST in-house cohorts.
+              </p>
+              <ul className="guide-check-list">
+                <li>Search by accession, platform, omics type, source, or publication ID.</li>
+                <li>Filter by omics layer to quickly narrow the table.</li>
+                <li>Use repository links for GEO, ArrayExpress, cBioPortal, and PMID references.</li>
+              </ul>
+            </div>
+            <div className="guide-dataset-card" aria-label="Dataset summary">
+              <span>Dataset coverage</span>
+              <strong>37</strong>
+              <p>contributing centers across public repositories and dbGIST cohorts</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="guide-section guide-api-section" id="api">
+          <div className="guide-section-title">
+            <Server size={22} />
+            <div>
+              <span>API guide</span>
+              <h2>Programmatic access for reproducible workflows</h2>
+            </div>
+          </div>
+
+          <div className="guide-api-overview">
+            <div className="guide-api-base">
+              <span>Base URL</span>
+              <code>https://www.dbgist.com</code>
+            </div>
+            <div className="guide-module-chips" aria-label="API modules">
+              {apiModules.map((module) => (
+                <span key={module}>{module}</span>
+              ))}
+            </div>
+          </div>
+
+          <p className="guide-note">
+            Examples below describe the code-defined API. Check module readiness before use.
+            Six modules appear in the API registry. Five have a connection to analysis services. Use the genomics web workflow for that module. Analysis endpoints run predefined workflows when explicitly called; the chat assistant does not call them automatically.
+          </p>
+
+          <div className="guide-api-grid">
+            {apiEndpoints.map((endpoint) => (
+              <article className="guide-endpoint" key={`${endpoint.method}-${endpoint.path}`}>
+                <span className={`method-badge method-${endpoint.method.toLowerCase()}`}>
+                  {endpoint.method}
+                </span>
+                <code>{endpoint.path}</code>
+                <p>{endpoint.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="guide-code-grid">
+            <article className="guide-code-card">
+              <div className="guide-code-title">
+                <Terminal size={18} />
+                <h3>Check modules</h3>
               </div>
-            </div>
+              <pre><code>{`curl https://www.dbgist.com/api/v1/modules`}</code></pre>
+            </article>
+
+            <article className="guide-code-card">
+              <div className="guide-code-title">
+                <Braces size={18} />
+                <h3>Run a summary</h3>
+              </div>
+              <pre><code>{`curl -X POST https://www.dbgist.com/api/v1/transcriptomics/summary \\
+  -H "Content-Type: application/json" \\
+  -d '{"feature":"KIT"}'`}</code></pre>
+            </article>
+
+            <article className="guide-code-card">
+              <div className="guide-code-title">
+                <FileDown size={18} />
+                <h3>Export tabular results</h3>
+              </div>
+              <pre><code>{`curl -X POST "https://www.dbgist.com/api/v1/proteomics/analysis/clinical?format=csv" \\
+  -H "Content-Type: application/json" \\
+  -d '{"feature":"KIT"}'`}</code></pre>
+            </article>
+          </div>
+
+          <div className="guide-api-details">
+            <article>
+              <h3>Reading ROC results</h3>
+              <p>Each cohort reports its apparent AUC and DeLong 95% confidence interval.
+                The direction is chosen from the group medians and held fixed for the interval.
+                These estimates describe the samples used in the analysis.</p>
+              <p>Use <code>auc</code>, <code>ci_lower</code> and <code>ci_upper</code> together
+                with <code>n_control</code> and <code>n_case</code>. Check <code>ci_status</code> and <code>ci_note</code> for
+                unavailable intervals or complete separation. A zero-width interval can understate uncertainty.</p>
+            </article>
+            <article>
+              <h3>Unified response shape</h3>
+              <pre><code>{`{
+  "ok": true,
+  "module": "transcriptomics",
+  "endpoint": "summary",
+  "data": {},
+  "error": null,
+  "meta": {
+    "request_id": "...",
+    "version": "v1",
+    "generated_at": "2026-04-27T09:19:06.105Z"
+  }
+}`}</code></pre>
+            </article>
+            <article>
+              <h3>Additional APIs</h3>
+              <ul className="guide-check-list">
+                <li><code>GET /api/chat/health</code> reports provider/model configuration; it does not test model availability or quality.</li>
+                <li><code>POST /api/chat</code> sends a text prompt, with optional image context.</li>
+                <li><code>POST /api/chat/stream</code> returns streaming assistant output.</li>
+                <li><code>GET /api/ncrna/status</code> checks the ncRNA lookup service.</li>
+                <li><code>GET /api/ncrna/query?gene=KIT&amp;type=miRNA</code> queries ncRNA relationships.</li>
+              </ul>
+            </article>
           </div>
         </section>
 
-        {/* Dataset Features */}
-        <section className="guide-section">
-          <div className="section-header">
-            <Database size={24} />
-            <h2>Dataset Features</h2>
-          </div>
-          <div className="guide-card">
-            <div className="card-icon">
-              <Database size={32} />
-            </div>
-            <h3>Dataset Data Browsing</h3>
-            <p>Click "Dataset" in the navigation bar to view GIST-related datasets collected by the platform, including sample information, gene expression data, etc.</p>
-            <div className="guide-tip">
-              <Info size={16} />
-              <span>Tip: Datasets are displayed in table format with search and filtering capabilities</span>
+        <section className="guide-section" id="faq">
+          <div className="guide-section-title">
+            <Info size={22} />
+            <div>
+              <span>Practical notes</span>
+              <h2>Common usage patterns</h2>
             </div>
           </div>
-        </section>
 
-        {/* Usage Tips */}
-        <section className="guide-section">
-          <div className="section-header">
-            <Info size={24} />
-            <h2>Usage Tips</h2>
+          <div className="guide-tips">
+            {practicalTips.map((tip) => (
+              <div className="guide-tip-item" key={tip}>
+                <CheckCircle2 size={18} />
+                <p>{tip}</p>
+              </div>
+            ))}
           </div>
-          <div className="tips-grid">
-            <div className="tip-item">
-              <h4>💡 Efficient Search</h4>
-              <p>Using standard gene symbols (e.g., KIT instead of kit) can yield more accurate search results.</p>
-            </div>
-            <div className="tip-item">
-              <h4>🔍 Combined Queries</h4>
-              <p>You can first learn about related genes through the AI assistant, then use the gene screening function for detailed queries.</p>
-            </div>
-            <div className="tip-item">
-              <h4>📊 Data Interpretation</h4>
-              <p>When viewing analysis results, you can ask the AI assistant about the biological significance and clinical relevance of the data.</p>
-            </div>
-            <div className="tip-item">
-              <h4>🔄 Continuous Learning</h4>
-              <p>The platform continuously updates data and features. It's recommended to check the guide regularly for new functionalities.</p>
-            </div>
-          </div>
-        </section>
 
-        {/* Frequently Asked Questions */}
-        <section className="guide-section">
-          <div className="section-header">
-            <Info size={24} />
-            <h2>Frequently Asked Questions</h2>
-          </div>
-          <div className="faq-list">
-            <div className="faq-item">
-              <h4>Q: What should I do if the AI assistant cannot answer my question?</h4>
-              <p>A: Please try rephrasing the question, using more specific medical terminology, or breaking complex questions into multiple simple ones.</p>
-            </div>
-            <div className="faq-item">
-              <h4>Q: Why are there no results for my gene search?</h4>
-              <p>A: Please check the spelling of the gene name, ensure you're using standard gene symbols, or try using gene aliases.</p>
-            </div>
-            <div className="faq-item">
-              <h4>Q: How should I interpret data analysis results?</h4>
-              <p>A: You can screenshot or describe the analysis results to the AI assistant, which will help you understand the biological significance of the data.</p>
-            </div>
-            <div className="faq-item">
-              <h4>Q: Which browsers does the platform support?</h4>
-              <p>A: We recommend using the latest versions of Chrome, Firefox, Safari, or Edge for the best experience.</p>
-            </div>
+          <div className="guide-faq-list">
+            <article>
+              <h3>Why do external literature links sometimes look different?</h3>
+              <p>
+                PubMed.ai uses a simple query parameter, while OpenScholar uses a results route with a generated search ID.
+                dbGIST builds an external link at click time. Third-party availability and returned content can change.
+              </p>
+            </article>
+            <article>
+              <h3>What should I do if an API endpoint returns an error?</h3>
+              <p>
+                Check whether the module supports that analysis type with <code>/api/v1/modules</code> or
+                <code>/api/v1/{'{module}'}/capabilities</code>, then verify the feature spelling and required JSON body.
+              </p>
+            </article>
+            <article>
+              <h3>Which browser should I use?</h3>
+              <p>
+                Current versions of Chrome, Edge, Safari, and Firefox are supported. Chrome or Edge is preferred for Shiny iframes and plot export workflows.
+              </p>
+            </article>
           </div>
         </section>
       </div>

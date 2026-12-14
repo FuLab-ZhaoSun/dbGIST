@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Search, Filter } from 'lucide-react';
 
@@ -27,15 +27,10 @@ const NcRNAResults: React.FC = () => {
   const [filter, setFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
-  useEffect(() => {
-    if (gene && type) {
-      fetchNcRNAData();
-    }
-  }, [gene, type]);
-
-  const fetchNcRNAData = async () => {
+  const fetchNcRNAData = useCallback(async () => {
     try {
       setLoading(true);
+      setError('');
       const url = `/api/ncrna/query?gene=${encodeURIComponent(gene)}&type=${type}`;
       console.log('前端API调用:', url);
 
@@ -60,7 +55,15 @@ const NcRNAResults: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [gene, type]);
+
+  useEffect(() => {
+    if (gene && type) {
+      fetchNcRNAData();
+    }
+  }, [gene, type, fetchNcRNAData]);
+
+
 
   const filteredResults = results.filter(item => {
     const matchesFilter = filter === 'all' || 

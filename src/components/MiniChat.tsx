@@ -100,16 +100,17 @@ const MiniChat: React.FC<MiniChatProps> = ({
           });
         }
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('Chat error:', error);
+      const description = error instanceof Error ? error.message : '';
       let errorMessage = 'Sorry, an error occurred.';
 
-      if (error.message?.includes('HTTP error')) {
+      if (description?.includes('HTTP error')) {
         errorMessage = 'Failed to connect to server, please check your network connection.';
-      } else if (error.message?.includes('Failed to fetch')) {
+      } else if (description?.includes('Failed to fetch')) {
         errorMessage = 'Unable to connect to server, please ensure the service is running.';
-      } else if (error.message) {
-        errorMessage = `Error: ${error.message}`;
+      } else if (description) {
+        errorMessage = `Error: ${description}`;
       }
 
       setMessages(prev => [...prev, {

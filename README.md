@@ -8,6 +8,8 @@ Website:
 https://www.dbgist.com/
 ```
 
+This repository contains the React and TypeScript frontend. The [dataset catalogue](public/dbGIST_catalogue.tsv) lists 1,991 assay entries from 37 source groups. One person may contribute more than one entry. Processed data, source links and reconstruction instructions are available on [Zenodo](https://doi.org/10.5281/zenodo.25125010).
+
 The web interface is designed for interactive exploration. The same platform also provides a unified HTTP API for programmatic access, batch queries, result retrieval, and table export.
 
 ## Quick Summary
@@ -28,6 +30,8 @@ https://www.dbgist.com/api/v1
 ```
 
 ## Supported Modules
+
+The five modules below support analyses through the v1 API. Use the [genomics web application](https://www.dbgist.com/genomics/) to explore genomic data.
 
 | Module | API name | Input examples | Main analyses |
 |---|---|---|---|
@@ -422,10 +426,12 @@ For most programmatic use cases:
 
 ## Local Development
 
+The frontend expects the API and the six omics applications on the same origin. The development server proxies `/api` to `http://localhost:8000`. Running the frontend alone does not start the analysis services.
+
 Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 Start the development server:

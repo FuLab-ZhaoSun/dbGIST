@@ -1,0 +1,4 @@
+# Match the published build and preserve the catalogue checksum on every checkout.
+index.html text eol=crlf
+public/**/*.svg text eol=crlf
+public/dbGIST_catalogue.tsv -text whitespace=cr-at-eol
